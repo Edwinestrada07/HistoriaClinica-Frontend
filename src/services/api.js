@@ -21,7 +21,6 @@ api.interceptors.request.use((config) => {
     }
 
     return config;
-    message: "Token agregado a la solicitud"
 });
 
 export default api;

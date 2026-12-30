@@ -2,16 +2,21 @@
 
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Login from "../pages/auth/Login";
+import Signup from "../pages/auth/Signup";
 import Dashboard from "../pages/dashboard/Dashboard";
+import Pacientes from "../pages/pacientes/Pacientes";
+import Citas from "../pages/citas/Citas";
+import Historias from "../pages/historias/Historias";
 import PrivateRoute from "./PrivateRoute";
 import PrivateLayout from "../components/layout/PrivateLayout";
 
 function PagePlaceholder({ title }) {
     return (
-        <div className="rounded-xl bg-white p-6 shadow-sm">
-            <h2 className="text-2xl font-semibold text-slate-800">{title}</h2>
-            <p className="mt-2 text-slate-600">Contenido de la sección en desarrollo.</p>
-        </div>
+        <section className="section-placeholder">
+            <p className="section-placeholder__eyebrow">Centro médico</p>
+            <h1 className="section-placeholder__title">{title}</h1>
+            <p className="section-placeholder__description">Contenido de la sección en desarrollo.</p>
+        </section>
     );
 }
 
@@ -20,16 +25,17 @@ function AppRouter() {
         <BrowserRouter>
             <Routes>
                 <Route path="/" element={<Login />} />
+                <Route path="/signup" element={<Signup />} />
 
                 <Route element={<PrivateRoute />}>
                     <Route element={<PrivateLayout />}>
                         <Route path="/dashboard" element={<Dashboard />} />
                         <Route path="/usuarios" element={<PagePlaceholder title="Usuarios" />} />
-                        <Route path="/pacientes" element={<PagePlaceholder title="Pacientes" />} />
+                        <Route path="/pacientes" element={<Pacientes />} />
                         <Route path="/medicos" element={<PagePlaceholder title="Médicos" />} />
                         <Route path="/asignaciones" element={<PagePlaceholder title="Asignaciones" />} />
-                        <Route path="/historias" element={<PagePlaceholder title="Historias Clínicas" />} />
-                        <Route path="/citas" element={<PagePlaceholder title="Citas" />} />
+                        <Route path="/historias" element={<Historias />} />
+                        <Route path="/citas" element={<Citas />} />
                         <Route path="/profile" element={<PagePlaceholder title="Perfil" />} />
                     </Route>
                 </Route>

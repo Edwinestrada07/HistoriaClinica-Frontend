@@ -5,142 +5,75 @@
 
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import authService
-
-from "../../services/authService";
-
-import { useAuth }
-from "../../hooks/useAuth";
-
+import { Link } from "react-router-dom";
+import authService from "../../services/authService";
+import { useAuth } from "../../hooks/useAuth";
 import Swal from "sweetalert2";
+import MedicalBrand from "../../components/ui/MedicalBrand";
 
 function Login() {
-
     const navigate = useNavigate();
     const { login } = useAuth();
     const [correo, setCorreo] = useState("");
     const [password, setPassword] = useState("");
+    const [enviando, setEnviando] = useState(false);
 
     const iniciarSesion = async (e) => {
-
         e.preventDefault();
+        setEnviando(true);
 
         try {
-            const data =
-                await authService.login({
-                    correo,
-                    password
-                });
-
+            const data = await authService.login({ correo, password });
             login(data);
-
-            Swal.fire({
-                icon: "success",
-                title: "Bienvenido"
-            });
-
             navigate("/dashboard");
-        }
-
-        catch (error) {
+        } catch (error) {
             Swal.fire({
                 icon: "error",
-                title: "Credenciales incorrectas"
+                title: "No pudimos iniciar sesión",
+                text: error.response?.data?.message || "Verifica tu correo y contraseña e intenta de nuevo."
             });
+        } finally {
+            setEnviando(false);
         }
     };
 
     return (
-        <div
-            className="
-            min-h-screen
-            flex
-            items-center
-            justify-center
-            bg-slate-100"
-        >
+        <main className="auth-page">
+            <aside className="auth-aside">
+                <MedicalBrand />
+                <div className="auth-aside__content">
+                    <p className="auth-aside__eyebrow">Tu espacio de atención</p>
+                    <h1 className="auth-aside__title">Tu salud, más cerca.</h1>
+                    <p className="auth-aside__description">
+                        Consulta tus citas y mantén tu información de atención organizada en un solo lugar.
+                    </p>
+                </div>
+                <p className="auth-aside__note">Atención clara, cercana y organizada.</p>
+            </aside>
+            <section className="auth-panel">
+                <form onSubmit={iniciarSesion} className="auth-card">
+                    <p className="auth-card__eyebrow">Portal de atención</p>
+                    <h2 className="auth-card__title">Bienvenido de nuevo</h2>
+                    <p className="auth-card__description">Ingresa para consultar y organizar tus citas.</p>
 
-            <form
-                onSubmit={iniciarSesion}
-                className="
-                bg-white
-                p-10
-                rounded-lg
-                shadow-lg
-                w-96"
+                    <label className="auth-field mt-7" htmlFor="correo">
+                        Correo electrónico
+                        <input id="correo" type="email" autoComplete="email" required value={correo} onChange={(e) => setCorreo(e.target.value)} placeholder="nombre@correo.com" />
+                    </label>
 
-            >
+                    <label className="auth-field mt-5" htmlFor="password">
+                        Contraseña
+                        <input id="password" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Ingresa tu contraseña" />
+                    </label>
 
-                <h2
-                    className="
-                    text-3xl
-                    font-bold
-                    mb-6"
-                >
-
-                    Iniciar Sesión
-
-                </h2>
-
-                <input
-
-                    className="
-                    border
-                    p-3
-                    w-full
-                    mb-4"
-
-                    placeholder="Correo"
-
-                    value={correo}
-
-                    onChange={(e)=>
-                        setCorreo(e.target.value)
-                    }
-
-                />
-
-                <input
-
-                    type="password"
-
-                    className="
-                    border
-                    p-3
-                    w-full
-                    mb-6"
-
-                    placeholder="Contraseña"
-
-                    value={password}
-
-                    onChange={(e)=>
-                        setPassword(e.target.value)
-                    }
-
-                />
-
-                <button
-
-                    className="
-                    w-full
-                    bg-blue-700
-                    text-white
-                    p-3
-                    rounded"
-
-                >
-
-                    Ingresar a la aplicación
-
-                </button>
-
-            </form>
-
-        </div>
-
+                    <button type="submit" disabled={enviando} className="auth-submit mt-6">
+                        {enviando ? "Ingresando..." : "Ingresar"}
+                    </button>
+                    <p className="auth-card__footer">¿No tienes una cuenta? <Link to="/signup">Crear cuenta</Link></p>
+                </form>
+            </section>
+        </main>
     );
-
 }
 
 export default Login;

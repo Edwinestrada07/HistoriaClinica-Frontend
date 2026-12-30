@@ -13,15 +13,15 @@ function PrivateLayout(){
 
     return(
 
-        <div className="min-h-screen flex flex-col">
+        <div className="flex min-h-screen flex-col bg-[#f7faf8]">
 
             <Navbar/>
 
-            <div className="flex flex-1">
+            <div className="app-shell flex-1">
 
                 <Sidebar/>
 
-                <main className="flex-1 p-6 bg-slate-100">
+                <main className="app-main">
 
                     <Outlet/>
 

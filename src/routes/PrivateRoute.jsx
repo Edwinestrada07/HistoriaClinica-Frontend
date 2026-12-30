@@ -4,11 +4,7 @@ import { Navigate, Outlet } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
 
 function PrivateRoute() {
-    const { usuario, loading } = useAuth();
-
-    if (loading) {
-        return <div className="flex min-h-screen items-center justify-center">Cargando...</div>;
-    }
+    const { usuario } = useAuth();
 
     if (!usuario) {
         return <Navigate to="/" replace />;

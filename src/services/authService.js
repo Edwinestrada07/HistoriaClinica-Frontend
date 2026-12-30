@@ -16,8 +16,14 @@ const login = async (credenciales) => {
 
 };
 
+const register = async (datosUsuario) => {
+    const response = await api.post("/auth/register", datosUsuario);
+    return response.data;
+};
+
 const authService = {
-    login
+    login,
+    register
 };
 
 export default authService;

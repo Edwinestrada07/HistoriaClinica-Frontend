@@ -1,40 +1,40 @@
-/** Componente de contexto de autenticación que proporciona información sobre el usuario autenticado
-    y funciones para iniciar y cerrar sesión. Utiliza el almacenamiento local para mantener el estado 
-    de autenticación entre sesiones.
-    - createContext: Crea un contexto de autenticación que puede ser utilizado por otros componentes para acceder
-      a la información del usuario y las funciones de autenticación.
-    - useState: Permite manejar el estado del usuario autenticado y el estado de carga.
-    - useEffect: Se utiliza para verificar si hay un token y un usuario guardado en el almacenamiento local.
-**/
+import { useState } from "react";
+import AuthContext from "./authContextValue";
 
-import { createContext, useEffect, useState } from "react";
+function leerUsuarioGuardado() {
+    const token = localStorage.getItem("token");
+    const usuarioGuardado = localStorage.getItem("usuario");
 
-export const AuthContext = createContext();
+    if (!token || !usuarioGuardado) {
+        localStorage.removeItem("token");
+        localStorage.removeItem("usuario");
+        return null;
+    }
+
+    try {
+        const usuario = JSON.parse(usuarioGuardado);
+        if (
+            !usuario
+            || typeof usuario !== "object"
+            || Array.isArray(usuario)
+            || !usuario.documento
+            || !usuario.rol
+        ) {
+            throw new Error("Los datos de sesión guardados no tienen el formato esperado.");
+        }
+
+        return usuario;
+    } catch (error) {
+        console.error("No se pudo restaurar la sesión guardada.", error);
+        localStorage.removeItem("token");
+        localStorage.removeItem("usuario");
+        return null;
+    }
+}
 
 export function AuthProvider({ children }) {
 
-    const [usuario, setUsuario] = useState(null);
-
-    const [loading, setLoading] = useState(true);
-
-    useEffect(() => {
-
-        const token = localStorage.getItem("token");
-
-        const usuarioGuardado =
-            localStorage.getItem("usuario");
-
-        if (token && usuarioGuardado) {
-
-            setUsuario(
-                JSON.parse(usuarioGuardado)
-            );
-
-        }
-
-        setLoading(false);
-
-    }, []);
+    const [usuario, setUsuario] = useState(leerUsuarioGuardado);
 
     const login = (data) => {
 
@@ -68,8 +68,7 @@ export function AuthProvider({ children }) {
             value={{
                 usuario,
                 login,
-                logout,
-                loading
+                logout
             }}
         >
 

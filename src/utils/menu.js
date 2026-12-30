@@ -24,13 +24,13 @@ export const menuPorRol = {
     ENFERMERO: [
         { nombre: "Dashboard", ruta: "/dashboard" },
         { nombre: "Pacientes", ruta: "/pacientes" },
-        { nombre: "Historias Clínicas", ruta: "/historias" },
         { nombre: "Perfil", ruta: "/profile" }
     ],
 
     RECEPCIONISTA: [
         { nombre: "Dashboard", ruta: "/dashboard" },
         { nombre: "Pacientes", ruta: "/pacientes" },
+        { nombre: "Crear historias", ruta: "/historias" },
         { nombre: "Citas", ruta: "/citas" },
         { nombre: "Perfil", ruta: "/profile" }
     ],

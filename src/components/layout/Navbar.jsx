@@ -1,23 +1,31 @@
 /** Componente de barra de navegación que muestra el nombre de la aplicación y la información del usuario autenticado. */
 
+import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";
+import MedicalBrand from "../ui/MedicalBrand";
 
 function Navbar() {
-    const { usuario } = useAuth();
+    const { usuario, logout } = useAuth();
+    const navigate = useNavigate();
+
+    const cerrarSesion = () => {
+        logout();
+        navigate("/");
+    };
 
     return (
-        <header className="flex h-16 items-center justify-between bg-blue-700 px-6 text-white shadow">
-            <h1 className="text-xl font-bold">Historia Clínica Electrónica</h1>
+        <header className="app-header">
+            <MedicalBrand />
 
-            <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white font-bold text-blue-700">
+            <div className="app-header__account">
+                <div className="hidden text-right sm:block">
+                    <p className="app-header__name">{usuario?.nombres || "Usuario"}</p>
+                    <small className="app-header__role">{usuario?.rol || "Rol"}</small>
+                </div>
+                <div className="app-header__avatar" aria-hidden="true">
                     {usuario?.nombres?.charAt(0) || "U"}
                 </div>
-
-                <div>
-                    <p className="text-sm font-semibold">{usuario?.nombres || "Usuario"}</p>
-                    <small className="text-blue-100">{usuario?.rol || "Rol"}</small>
-                </div>
+                <button type="button" onClick={cerrarSesion} className="app-header__logout">Salir</button>
             </div>
         </header>
     );
